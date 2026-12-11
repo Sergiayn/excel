@@ -107,6 +107,9 @@ export class Table extends ExcelComponent {
   }
 
   onInput(event) {
-    this.updateTextInStore($(event.target).text())
+    const $target = $(event.target)
+    const text = $target.text()
+    $target.attr('data-value', text)
+    this.updateTextInStore(text)
   }
 }

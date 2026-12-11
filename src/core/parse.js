@@ -1,7 +1,8 @@
 export function parse(value = '') {
   if (value.startsWith('=')) {
     try {
-      return eval(value.slice(1))
+      const result = eval(value.slice(1))
+      return typeof result === 'undefined' ? value : result
     } catch (e) {
       console.warn('Skipping parse error: ', e.message)
     }
