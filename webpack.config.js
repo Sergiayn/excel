@@ -2,7 +2,6 @@ const path = require('path')
 const HtmlWeboackPlugin = require('html-webpack-plugin')
 const CopyPlugin = require('copy-webpack-plugin')
 const MiniCssExtractPlugin = require('mini-css-extract-plugin')
-const {CleanWebpackPlugin} = require('clean-webpack-plugin')
 const ESLintPlugin = require('eslint-webpack-plugin')
 
 module.exports = (env, argv) => {
@@ -25,8 +24,7 @@ module.exports = (env, argv) => {
       }),
       new MiniCssExtractPlugin({
         filename: filename('css'),
-      }),
-      new CleanWebpackPlugin()
+      })
     ]
 
     if (isDev) {
@@ -44,7 +42,8 @@ module.exports = (env, argv) => {
     },
     output: {
       path: path.resolve(__dirname, 'dist'),
-      filename: filename('js')
+      filename: filename('js'),
+      clean: true
     },
     resolve: {
       extensions: ['.js'],
