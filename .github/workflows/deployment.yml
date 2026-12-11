@@ -2,23 +2,45 @@ name: deployment
 
 on:
   push:
+    branches:
+      - master
   workflow_dispatch:
 
 jobs:
+  test:
+    name: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Test
+        run: npm test
+
   build:
     name: build
+    needs: test
     runs-on: ubuntu-latest
     permissions:
       contents: write
     steps:
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
       - name: Install and Build
         run: |
           npm ci
           npm run build
-      - name: test
-        run: npm run test
       - name: Create page not found
         run: cp dist/index.html dist/404.html
       - name: Deploy 🚀
